@@ -1,0 +1,29 @@
+name: Docker image file
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t insurance-app:latest .
+      - name: Smoke test
+        run: |
+          docker run -d -p 8501:8501 --name app insurance-app:latest
+          for i in $(seq 1 30); do curl -sf http://localhost:8501/_stcore/health && break; sleep 2; done
+          curl -sf http://localhost:8501/_stcore/health
+          docker exec app python -c "import json,joblib,pandas as pd; m=json.load(open('artifacts/meta.json')); p=joblib.load('artifacts/preprocessor.joblib'); X=pd.read_csv('sample_input.csv'); [print(k, joblib.load(f'artifacts/model_{k}.joblib').predict(p.transform(X.drop(columns='charges')))[:3]) for k in m['configs']]"
+          docker rm -f app
+      - name: Save image to file
+        run: docker save insurance-app:latest | gzip > insurance-app.tar.gz && ls -lh insurance-app.tar.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: insurance-app-docker-image
+          path: insurance-app.tar.gz
+          compression-level: 0
+          retention-days: 90

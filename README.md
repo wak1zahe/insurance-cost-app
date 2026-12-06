@@ -66,7 +66,9 @@ Kaggle: [Medical Cost Personal Datasets](https://www.kaggle.com/datasets/miricho
     pip install -r requirements.txt
     streamlit run app.py
 
-Откроется http://localhost:8501.
+При первом запуске Streamlit спросит адрес почты (`Email:`). Он не нужен: просто нажмите **Enter**.
+Дождитесь строки `Local URL: http://localhost:8501`, браузер откроется сам (или откройте адрес вручную).
+Остановить приложение - Ctrl+C в терминале.
 
 Если у вас другая версия Python и библиотеки ставятся других версий, сначала переобучите модели под них
 (10 секунд), а потом запускайте приложение:

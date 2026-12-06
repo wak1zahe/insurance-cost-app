@@ -1,0 +1,8 @@
+Возраст;Пол;ИМТ;Дети;Курение;Регион;charges
+25;female;22,5;0;no;northwest;3000
+45;М;31.2;2;да;юго-восток;40000
+abc;male;30;1;no;southwest;
+70;female;28;0;no;northeast;15000
+30;male;300;1;no;southwest;
+35;кот;25;1;no;southwest;
+40;female;27;1.5;no;nw;

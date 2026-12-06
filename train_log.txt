@@ -1,0 +1,29 @@
+данные: 1338 строк, после удаления дублей 1337; признаков 6
+           count unique          mean        min          max
+age       1337.0    NaN     39.222139       18.0         64.0
+sex         1337      2           NaN        NaN          NaN
+bmi       1337.0    NaN     30.663452      15.96        53.13
+children  1337.0    NaN      1.095737        0.0          5.0
+smoker      1337      2           NaN        NaN          NaN
+region      1337      4           NaN        NaN          NaN
+charges   1337.0    NaN  13279.121487  1121.8739  63770.42801
+
+обучение 1069, тест 268
+
+качество конфигураций:
+          train_R2  test_R2  train_MAE  test_MAE  test_RMSE  test_MAPE_%    cv_MAE  cv_MAE_std
+config                                                                                        
+simple       0.730    0.806   4437.257  3763.464   5291.613       46.769  4535.057     481.354
+balanced     0.891    0.913   2260.538  2195.410   3549.417       30.336  2786.591     309.376
+complex      0.998    0.858     50.893  2645.598   4524.135       35.175  3231.068     414.568
+
+важность признаков (сумма по закодированным столбцам):
+          simple  balanced  complex
+smoker     0.829     0.659    0.606
+age        0.127     0.121    0.126
+bmi        0.042     0.195    0.224
+children   0.003     0.016    0.020
+sex        0.000     0.002    0.006
+region     0.000     0.007    0.017
+
+сохранено в /home/claude/insapp/proj/artifacts за 7 с; приложение: streamlit run app.py

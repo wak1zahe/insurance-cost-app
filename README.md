@@ -76,19 +76,32 @@ Kaggle: [Medical Cost Personal Datasets](https://www.kaggle.com/datasets/miricho
     streamlit run app.py
 
 ## Запуск в Docker
-Готовый образ сохранён в файл `insurance-app.tar.gz` (ссылка на него - в задании). Загрузить и запустить:
+Готовый образ сохранён в файл `insurance-app.tar.gz` (около 240 МБ):
+**[скачать с Google Drive](https://drive.google.com/drive/folders/1IX9M5twnYSWkjF7qKxE5qQYgOCI9TRRP?usp=sharing)**.
+
+Загрузить и запустить (из папки, где лежит файл):
 
     docker load -i insurance-app.tar.gz
     docker run -p 8501:8501 insurance-app:latest
 
 Открыть http://localhost:8501.
 
+Если Docker на компьютере нет, проверить образ можно в GitHub Codespaces. Откройте
+https://github.com/codespaces/new?repo=wak1zahe/insurance-cost-app и нажмите **Create codespace**, затем выполните в терминале:
+
+    pip install gdown
+    gdown --folder https://drive.google.com/drive/folders/1IX9M5twnYSWkjF7qKxE5qQYgOCI9TRRP
+    docker load -i insurance-cost-app/insurance-app.tar.gz
+    docker run -p 8501:8501 insurance-app:latest
+
+Порт 8501 открывается на вкладке **PORTS** (значок 🌐).
+
 Собрать образ самому из этой папки:
 
     docker build -t insurance-app:latest .
     docker save insurance-app:latest | gzip > insurance-app.tar.gz
 
-Образ также собирается автоматически через GitHub Actions (`.github/workflows/docker-image.yml`).
+Образ также собирается автоматически через GitHub Actions (`.github/workflows/main.yml`).
 Сборка проверяет, что приложение поднимается и модели загружаются, и выкладывает файл образа во вкладку
 Actions → последний запуск → Artifacts.
 
@@ -104,3 +117,4 @@ Actions → последний запуск → Artifacts.
 | `data/insurance.csv` | исходные данные |
 | `sample_input.csv`, `sample_with_errors.csv` | примеры файлов для загрузки |
 | `requirements.txt`, `Dockerfile` | зависимости и контейнер |
+| `.github/workflows/main.yml` | автосборка образа и сохранение его в файл |
